@@ -1,817 +1,696 @@
 
-
 <!DOCTYPE html>
-
 <html lang="id">
-
 <head>
-
 <meta charset="UTF-8">
-
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>NOUREA | Hijab Collection</title>
+<title>NOUREA | Hijab & Modest Wear</title>
 
 <style>
-
 :root {
-
   --cream:#f8f5ee;
-
-  --sage:#9aa895;
-
+  --sage:#9aaa8b;
   --dark:#465548;
-
   --pink:#ead9d8;
-
   --white:#fffefa;
-
 }
 
-*{box-sizing:border-box}
+* { box-sizing:border-box; }
 
-body{
-
-  margin:0;background:var(--cream);
-
-  color:#45483f;font-family:Arial,sans-serif;
-
-}
-
-header{
-
-  text-align:center;padding:35px 15px;
-
-  background:var(--white);
-
-}
-
-.logo{
-
-  font-family:Georgia,serif;
-
-  font-size:37px;letter-spacing:7px;
-
+body {
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:var(--cream);
   color:var(--dark);
-
 }
 
-header p{font-size:12px;letter-spacing:3px;color:#8b9385}
-
-.hero{
-
-  text-align:center;padding:55px 20px;
-
-  background:linear-gradient(135deg,#e8e9dd,#f5e8e5);
-
+header {
+  text-align:center;
+  padding:45px 15px;
+  background:var(--white);
 }
 
-.hero h1{
+.logo {
+  font-family:Georgia,serif;
+  font-size:38px;
+  letter-spacing:8px;
+  margin:0;
+}
 
-  font-family:Georgia,serif;font-size:34px;
+header p {
+  letter-spacing:3px;
+  font-size:11px;
+}
 
+.hero {
+  padding:55px 20px;
+  text-align:center;
+  background:var(--pink);
+}
+
+.hero h2 {
+  font-family:Georgia,serif;
+  font-size:30px;
   font-weight:normal;
-
 }
 
-.hero p{line-height:1.8;font-size:14px}
-
-.section{padding:30px 16px;max-width:1050px;margin:auto}
-
-.section h2{
-
-  font-family:Georgia,serif;font-weight:normal;
-
-  text-align:center;font-size:27px;
-
+.hero p {
+  line-height:1.8;
+  font-size:14px;
 }
 
-.products{
-
-  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
-
-  gap:13px;
-
+h2.section-title {
+  text-align:center;
+  font-family:Georgia,serif;
+  font-weight:normal;
+  margin:45px 0 25px;
 }
 
-.product{
+.products {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:15px;
+  padding:15px;
+  max-width:1000px;
+  margin:auto;
+}
 
-  background:var(--white);padding:10px;
+.product {
+  background:var(--white);
+  padding:12px;
+  border-radius:10px;
+}
 
+.product img {
+  width:100%;
+  aspect-ratio:3/4;
+  object-fit:cover;
+  background:#eee9df;
+  border-radius:7px;
+}
+
+.product h3 {
+  font-family:Georgia,serif;
+  font-size:17px;
+  margin:12px 0 5px;
+}
+
+.desc {
+  font-size:12px;
+  line-height:1.6;
+  min-height:55px;
+}
+
+.price {
+  font-weight:bold;
+  margin:10px 0;
+}
+
+select,input,button {
+  font:inherit;
+}
+
+select,input {
+  width:100%;
+  padding:12px;
+  border:1px solid #d8d4ca;
+  background:white;
+  border-radius:6px;
+  margin:6px 0;
+}
+
+.color-preview {
+  display:flex;
+  gap:7px;
+  flex-wrap:wrap;
+  margin:10px 0;
+}
+
+.swatch {
+  width:25px;
+  height:25px;
+  border-radius:50%;
+  border:1px solid #aaa;
+}
+
+button {
+  cursor:pointer;
+}
+
+.add-btn,.main-btn {
+  background:var(--dark);
+  color:white;
+  border:0;
+  padding:13px;
+  border-radius:6px;
+  width:100%;
+  margin-top:8px;
+}
+
+.add-btn:disabled {
+  opacity:.5;
+  cursor:not-allowed;
+}
+
+.checkout {
+  background:var(--white);
+  max-width:650px;
+  margin:35px auto;
+  padding:22px;
   border-radius:12px;
-
 }
 
-.product img{
-
-  width:100%;aspect-ratio:4/5;
-
-  object-fit:cover;background:#e9e5dc;
-
-  border-radius:8px;
-
+.checkout h2 {
+  font-family:Georgia,serif;
+  font-weight:normal;
 }
 
-.product h3{
-
-  font-family:Georgia,serif;font-size:17px;
-
-  font-weight:normal;margin:12px 0 5px;
-
+.cart-item {
+  border-bottom:1px solid #ddd;
+  padding:10px 0;
+  font-size:14px;
 }
 
-.desc{font-size:11px;color:#888;min-height:28px}
-
-.price{color:var(--dark);font-weight:bold;margin:9px 0}
-
-.colors{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
-
-.swatch{
-
-  width:27px;height:27px;border-radius:50%;
-
-  border:2px solid #ddd;cursor:pointer;
-
-  position:relative;
-
+.total {
+  font-size:19px;
+  font-weight:bold;
+  margin:20px 0;
 }
 
-.swatch.selected{outline:2px solid var(--dark);outline-offset:2px}
-
-.colorname{font-size:11px;color:#777;margin-bottom:10px}
-
-.qty{display:flex;align-items:center;gap:10px;margin:12px 0}
-
-.qty button{
-
-  border:1px solid #ddd;background:white;
-
-  width:30px;height:30px;border-radius:50%;
-
-}
-
-.qty span{font-size:14px}
-
-.add,.checkout-btn{
-
-  width:100%;border:0;background:var(--dark);
-
-  color:white;padding:13px;border-radius:7px;
-
-  cursor:pointer;font-size:13px;
-
-}
-
-.cart{
-
-  background:var(--white);padding:20px;
-
-  border-radius:12px;margin-top:20px;
-
-}
-
-.cart-row{
-
-  display:flex;justify-content:space-between;
-
-  gap:8px;padding:12px 0;border-bottom:1px solid #eee;
-
+.field-label {
   font-size:13px;
-
+  font-weight:bold;
+  margin-top:12px;
+  display:block;
 }
 
-.cart-row button{border:0;background:none;color:#a65c5c}
-
-.total{
-
-  display:flex;justify-content:space-between;
-
-  font-weight:bold;padding:17px 0;font-size:17px;
-
+.payment-info {
+  background:#f4f0e8;
+  padding:14px;
+  border-radius:7px;
+  font-size:13px;
+  line-height:1.8;
+  margin-top:10px;
 }
 
-input,select,textarea{
-
-  width:100%;padding:13px;margin:7px 0 15px;
-
-  border:1px solid #ddd;border-radius:7px;
-
-  background:white;font:14px Arial;
-
+.payment-info img {
+  display:block;
+  max-width:220px;
+  width:100%;
+  margin:12px auto;
 }
 
-label{font-size:13px;color:#596456}
-
-.form-box{
-
-  background:var(--white);padding:20px;
-
-  border-radius:12px;margin-top:20px;
-
+footer {
+  background:var(--dark);
+  color:white;
+  text-align:center;
+  padding:30px 15px;
+  font-size:12px;
+  line-height:2;
 }
 
-.qris{
-
-  text-align:center;background:white;
-
-  padding:18px;border-radius:10px;margin:15px 0;
-
+@media(min-width:700px) {
+  .products {
+    grid-template-columns:repeat(4,minmax(0,1fr));
+  }
 }
-
-.qris img{width:100%;max-width:260px;object-fit:contain}
-
-.note{font-size:12px;color:#888;line-height:1.7}
-
-footer{
-
-  text-align:center;padding:35px 15px;
-
-  background:#e8e9df;color:#596456;
-
-  font-size:12px;line-height:2;
-
-}
-
-@media(min-width:650px){
-
- .products{grid-template-columns:repeat(3,1fr)}
-
- .hero h1{font-size:46px}
-
-}
-
 </style>
-
 </head>
 
 <body>
 
 <header>
-
-  <div class="logo">NOUREA</div>
-
-  <p>MODESTY IN EVERY DETAIL</p>
-
+  <h1 class="logo">NOUREA</h1>
+  <p>HIJAB & MODEST WEAR COLLECTION</p>
 </header>
 
 <section class="hero">
-
-  <h1>Discover Your Beauty</h1>
-
-  <p>Elegance, comfort, and beauty in every piece.<br>
-
-  Find your favorite hijab collection with Nourea.</p>
-
+  <h2>Welcome to NOUREA</h2>
+  <p>
+    Selamat datang di NOUREA.<br>
+    Temukan keindahan dalam setiap pilihan,
+    kenyamanan dalam setiap balutan.<br>
+    Temukan koleksi hijab dan modest wear
+    yang dirancang untuk menemani setiap harimu.
+    <br><br>
+    Happy Shopping!
+  </p>
 </section>
 
-<section class="section">
-
-<h2>Our Collection</h2>
-
-<p style="text-align:center;font-size:12px;color:#888">
-
-  Choose your favorite collection and colors.
-
-</p>
+<h2 class="section-title">Our Collection</h2>
 
 <div class="products" id="products"></div>
 
-<div class="cart">
-
-  <h3 style="font-family:Georgia,serif;font-weight:normal">
-
-    Your Shopping Bag
-
-  </h3>
-
-  <div id="cartItems">
-
-    <p class="note">Your shopping bag is still empty.</p>
-
+<section class="checkout" id="checkout">
+  <h2>Your Shopping Bag</h2>
+  <div id="cart">
+    Belum ada produk yang dipilih.
   </div>
 
   <div class="total">
-
-    <span>Total</span><span id="total">Rp0</span>
-
+    Total: <span id="total">Rp0</span>
   </div>
 
-  <button class="checkout-btn" onclick="goCheckout()">
+  <h2>Customer Information</h2>
 
-    CONTINUE TO CHECKOUT
+  <form id="orderForm">
 
-  </button>
+    <label class="field-label">Nama Lengkap</label>
+    <input id="customerName" required placeholder="Nama lengkap">
 
-</div>
+    <label class="field-label">Nomor WhatsApp</label>
+    <input id="wa" required placeholder="Contoh: 08xxxxxxxxxx">
 
-<div class="form-box" id="checkout">
+    <label class="field-label">Nomor Telepon Mesir</label>
+    <input id="egyptPhone" placeholder="Contoh: +20xxxxxxxxxx">
 
-<h2>Order Details</h2>
+    <label class="field-label">Catatan Pesanan</label>
+    <input id="notes" placeholder="Catatan tambahan (opsional)">
 
-<p class="note">Please complete your information below.</p>
+    <label class="field-label">Metode Pengambilan</label>
+    <select id="pickup" required>
+      <option value="">Pilih lokasi pengambilan</option>
+      <option>Asyir - Self Pick Up di Madrosa</option>
+      <option>Sabi - COD Arabiyata</option>
+      <option>Darrosah - Tawsil</option>
+      <option>Gamalia - Tawsil</option>
+      <option>Gamalia - Self Pick Up</option>
+    </select>
 
-<label>Full Name</label>
+    <label class="field-label">Metode Pembayaran</label>
+    <select id="payment" required onchange="showPayment()">
+      <option value="">Pilih pembayaran</option>
+      <option value="QRIS">QRIS</option>
+      <option value="Bank Jago">Transfer Bank Jago</option>
+      <option value="Instapay">Instapay</option>
+    </select>
 
-<input id="customer" placeholder="Your name">
+    <div class="payment-info" id="paymentInfo">
+      Informasi pembayaran akan muncul di sini.
+    </div>
 
-<label>WhatsApp Number</label>
+    <button class="main-btn" type="submit">
+      PESAN SEKARANG VIA WHATSAPP
+    </button>
 
-<input id="phone" type="tel" placeholder="Your WhatsApp number">
-
-<label>Order Summary</label>
-
-<div id="summary" class="note">Your order will appear here.</div>
-
-<label>Pick-up / Delivery Location</label>
-
-<select id="location">
-
-<option value="">Choose your location</option>
-
-<option>Asir</option>
-
-<option>Salfik</option>
-
-<option>Sabi</option>
-
-<option>Ceode Arabiata</option>
-
-<option>Darosa - Tawsil</option>
-
-<option>Gamalia - Tawsil</option>
-
-<option>Gamalia - Self Pick-up</option>
-
-</select>
-
-<label>Additional Notes</label>
-
-<textarea id="notes" rows="3" placeholder="Additional notes (optional)"></textarea>
-
-<div class="qris">
-
-<h3 style="font-family:Georgia,serif;font-weight:normal">Payment via QRIS</h3>
-
-<img src="qris.png" alt="QRIS payment" onerror="this.style.display='none';document.getElementById('qrisHint').style.display='block'">
-
-<p id="qrisHint" class="note">QRIS image will be uploaded here.</p>
-
-<p class="note">Please scan the QRIS and complete your payment. Send your payment proof through WhatsApp.</p>
-
-</div>
-
-<button class="checkout-btn" onclick="sendOrder()">
-
-ORDER VIA WHATSAPP
-
-</button>
-
-</div>
-
+  </form>
 </section>
 
 <footer>
-
-  <div class="logo" style="font-size:25px">NOUREA</div>
-
-  Thank you for choosing Nourea.<br>
-
-  Made with love for your everyday elegance.
-
+  <h2 style="font-family:Georgia,serif;letter-spacing:5px">
+    NOUREA
+  </h2>
+  A little elegance in every layer.<br>
+  Thank you for shopping with us ♡
 </footer>
 
 <script>
 
-// GANTI DENGAN NOMOR WHATSAPP KAMU.
-
-// Gunakan kode negara, tanpa tanda + atau angka 0 di depan.
-
-const WA_NUMBER = "GANTI_NOMOR_WA";
-
-// DAFTAR PRODUK DAN WARNA
-
-// Kamu bisa mengubah nama warna dan kode warnanya di sini.
-
-const products = [
-
- {
-
-  name:"Lunia Series",
-
-  desc:"Premium Bergo Hijab",
-
-  price:90000,
-
-  image:"lunia.jpg",
-
-  colors:[
-
-   ["Black","#222222"],["Cream","#e9dfc9"],
-
-   ["Milo","#a88b70"],["Brown","#795b49"],
-
-   ["Grey","#929292"],["Dusty Pink","#c99b9b"]
-
-  ]
-
- },
-
- {
-
-  name:"Aurelia Series",
-
-  desc:"Bergo Hijab 2 Tone",
-
-  price:95000,
-
-  image:"aurelia.jpg",
-
-  colors:[
-
-   ["Black","#222222"],["Cream","#e9dfc9"],
-
-   ["Milo","#a88b70"],["Brown","#795b49"],
-
-   ["Rose","#c98f9b"],["Sage","#9aa895"]
-
-  ]
-
- },
-
- {
-
-  name:"Elvia Series",
-
-  desc:"Viscose Hijab 120 x 120",
-
-  price:125000,
-
-  image:"elvia.jpg",
-
-  colors:[
-
-   ["Cream","#e9dfc9"],["Milo","#a88b70"],
-
-   ["Sage","#9aa895"],["Black","#222222"],
-
-   ["Grey","#929292"],["Dusty Pink","#c99b9b"]
-
-  ]
-
- },
-
- {
-
-  name:"Amelia Series",
-
-  desc:"Pashmina Ceruty Bordir",
-
-  price:135000,
-
-  image:"amelia.jpg",
-
-  colors:[
-
-   ["Black","#222222"],["Cream","#e9dfc9"],
-
-   ["Milo","#a88b70"],["Rose","#c98f9b"],
-
-   ["Brown","#795b49"],["Grey","#929292"]
-
-  ]
-
- },
-
- {
-
-  name:"Hijab Segitiga 2 Tone",
-
-  desc:"Elegant Two Tone Collection",
-
-  price:95000,
-
-  image:"segitiga-2tone.jpg",
-
-  colors:[
-
-   ["Black","#222222"],["Cream","#e9dfc9"],
-
-   ["Milo","#a88b70"],["Sage","#9aa895"],
-
-   ["Rose","#c98f9b"],["Brown","#795b49"]
-
-  ]
-
- },
-
- {
-
-  name:"Hijab Segitiga Ceruty",
-
-  desc:"Ceruty 115 x 115",
-
-  price:95000,
-
-  image:"segitiga-ceruty.jpg",
-
-  colors:[
-
-   ["Black","#222222"],["Cream","#e9dfc9"],
-
-   ["Milo","#a88b70"],["Grey","#929292"],
-
-   ["Rose","#c98f9b"],["Sage","#9aa895"]
-
-  ]
-
- },
-
- {
-
-  name:"Hijab Full Printed",
-
-  desc:"Printed Hijab Collection",
-
-  price:95000,
-
-  image:"full-printed.jpg",
-
-  colors:[
-
-   ["Printed 01","#d6b8a5"],["Printed 02","#aab7a0"],
-
-   ["Printed 03","#c99b9b"],["Printed 04","#b6a7c7"]
-
-  ]
-
- }
+// =====================================
+// PENGATURAN TOKO
+// =====================================
+
+// GANTI dengan nomor WhatsApp kamu.
+// Format: kode negara + nomor, tanpa tanda +.
+const WHATSAPP_NUMBER = "20XXXXXXXXXX";
+
+// Isi informasi rekening kamu.
+const BANK_JAGO = "ISI NOMOR REKENING BANK JAGO";
+const INSTAPAY = "ISI NOMOR INSTAPAY";
+
+// Foto QRIS yang kamu upload ke GitHub.
+const QRIS_IMAGE = "images/qris.jpg";
+
+
+// =====================================
+// DAFTAR PRODUK DAN HARGA
+// =====================================
+
+// Untuk menambahkan warna:
+// { name:"Black", hex:"#222222", image:"images/lunea-black.jpg" }
+//
+// Upload foto ke folder images di GitHub.
+// Nama file foto harus sama dengan yang ditulis di sini.
+//
+// Awalnya warna dikosongkan agar kamu bisa
+// memasukkan warna dan foto aslinya sendiri.
+
+const productsData = [
+
+{
+ id:1,
+ name:"Lunea Series",
+ desc:"Bergo hijab premium size L. Panjang depan 75 cm, panjang belakang 85 cm.",
+ price:90000,
+ colors:[]
+},
+
+{
+ id:2,
+ name:"Aurelie Series",
+ desc:"Bergo hijab two tone size L. Panjang depan 75 cm, panjang belakang 80 cm.",
+ price:95000,
+ colors:[]
+},
+
+{
+ id:3,
+ name:"Elea Series",
+ desc:"Hijab viscose ukuran 120 x 120 cm.",
+ price:125000,
+ colors:[]
+},
+
+{
+ id:4,
+ name:"Milea Series",
+ desc:"Pashmina ceruty bordir.",
+ price:135000,
+ colors:[]
+},
+
+{
+ id:5,
+ name:"Vilea Series",
+ desc:"Hijab segitiga two tone.",
+ price:95000,
+ colors:[]
+},
+
+{
+ id:6,
+ name:"Farah Series",
+ desc:"Hijab segitiga ceruty ukuran 115 x 115 cm.",
+ price:90000,
+ colors:[]
+},
+
+{
+ id:7,
+ name:"Asya Series",
+ desc:"Hijab segi empat full printed ukuran 110 x 110 cm.",
+ price:90000,
+ colors:[]
+},
+
+{
+ id:8,
+ name:"Raya Series",
+ desc:"Abaya bordir material Marina. Lingkar dada 115 cm, panjang 140 cm.",
+ price:365000,
+ colors:[]
+}
 
 ];
 
-let selections = {};
+
+// =====================================
+// TAMPILAN PRODUK
+// =====================================
 
 let cart = [];
 
-function rupiah(n){
-
- return "Rp"+n.toLocaleString("id-ID");
-
+function rupiah(value) {
+ return "Rp" + value.toLocaleString("id-ID");
 }
 
-function renderProducts(){
+function renderProducts() {
 
- const el=document.getElementById("products");
+ const container = document.getElementById("products");
 
- el.innerHTML="";
+ container.innerHTML = productsData.map(p => {
 
- products.forEach((p,i)=>{
+ const hasColors = p.colors.length > 0;
 
-  selections[i]={color:null,qty:1};
+ return `
+ <div class="product">
 
-  const card=document.createElement("div");
+ <img id="photo-${p.id}"
+ src="${hasColors && p.colors[0].image ? p.colors[0].image : ''}"
+ onerror="this.style.visibility='hidden'"
+ alt="${p.name}">
 
-  card.className="product";
+ <h3>${p.name}</h3>
 
-  card.innerHTML=`
+ <div class="desc">${p.desc}</div>
 
-   <img src="${p.image}" alt="${p.name}"
+ <div class="price">${rupiah(p.price)}</div>
 
-    onerror="this.style.background='#e9e5dc';this.alt='Foto ${p.name} belum diupload'">
+ <label class="field-label">Pilih Warna</label>
 
-   <h3>${p.name}</h3>
+ <select id="color-${p.id}"
+ onchange="changePhoto(${p.id})"
+ ${hasColors ? "" : "disabled"}>
 
-   <div class="desc">${p.desc}</div>
-
-   <div class="price">${rupiah(p.price)}</div>
-
-   <div class="note">Choose your color:</div>
-
-   <div class="colors" id="colors-${i}"></div>
-
-   <div class="colorname" id="colorname-${i}">No color selected</div>
-
-   <div class="qty">
-
-    <button onclick="changeQty(${i},-1)">−</button>
-
-    <span id="qty-${i}">1</span>
-
-    <button onclick="changeQty(${i},1)">+</button>
-
-   </div>
-
-   <button class="add" onclick="addCart(${i})">ADD TO BAG</button>
-
-  `;
-
-  el.appendChild(card);
-
-  const colorBox=card.querySelector(".colors");
-
-  p.colors.forEach(([name,hex])=>{
-
-   const sw=document.createElement("button");
-
-   sw.className="swatch";
-
-   sw.style.background=hex;
-
-   sw.title=name;
-
-   sw.setAttribute("aria-label",name);
-
-   sw.onclick=()=>{
-
-    selections[i].color=name;
-
-    colorBox.querySelectorAll(".swatch").forEach(x=>x.classList.remove("selected"));
-
-    sw.classList.add("selected");
-
-    document.getElementById("colorname-"+i).textContent="Selected: "+name;
-
-   };
-
-   colorBox.appendChild(sw);
-
-  });
-
- });
-
-}
-
-function changeQty(i,n){
-
- selections[i].qty=Math.max(1,selections[i].qty+n);
-
- document.getElementById("qty-"+i).textContent=selections[i].qty;
-
-}
-
-function addCart(i){
-
- const p=products[i],s=selections[i];
-
- if(!s.color){
-
-  alert("Please choose a color first.");
-
-  return;
-
+ ${
+ hasColors
+ ? `<option value="">Pilih warna</option>` +
+ p.colors.map((c,i)=>
+ `<option value="${i}">${c.name}</option>`
+ ).join("")
+ : `<option>Warna akan segera tersedia</option>`
  }
 
- const found=cart.find(x=>x.name===p.name&&x.color===s.color);
+ </select>
 
- if(found){found.qty+=s.qty;}
+ <div class="color-preview">
+ ${
+ hasColors
+ ? p.colors.map(c=>
+ `<span class="swatch"
+ style="background:${c.hex}"
+ title="${c.name}"></span>`
+ ).join("")
+ : "Warna belum ditambahkan"
+ }
+ </div>
 
- else{
+ <button class="add-btn"
+ ${hasColors ? "" : "disabled"}
+ onclick="addToCart(${p.id})">
+ TAMBAH KE KERANJANG
+ </button>
 
-  cart.push({name:p.name,color:s.color,price:p.price,qty:s.qty});
+ </div>
+ `;
+ }).join("");
 
+}
+
+function changePhoto(id) {
+
+ const p = productsData.find(x=>x.id===id);
+ const selected = document.getElementById("color-"+id).value;
+
+ if(selected === "") return;
+
+ const color = p.colors[Number(selected)];
+ const photo = document.getElementById("photo-"+id);
+
+ photo.style.visibility="visible";
+ photo.src=color.image || "";
+
+}
+
+function addToCart(id) {
+
+ const p = productsData.find(x=>x.id===id);
+ const selected = document.getElementById("color-"+id).value;
+
+ if(selected === "") {
+  alert("Silakan pilih warna terlebih dahulu.");
+  return;
+ }
+
+ const color = p.colors[Number(selected)];
+
+ const existing = cart.find(
+  x=>x.id===id && x.color===color.name
+ );
+
+ if(existing) {
+  existing.qty++;
+ } else {
+  cart.push({
+   id:p.id,
+   name:p.name,
+   color:color.name,
+   price:p.price,
+   qty:1
+  });
  }
 
  renderCart();
 
- alert("Product added to your bag!");
+ document.getElementById("checkout").scrollIntoView({
+  behavior:"smooth"
+ });
 
 }
 
-function renderCart(){
+function renderCart() {
 
- const el=document.getElementById("cartItems");
+ const container = document.getElementById("cart");
 
- if(cart.length===0){
+ if(cart.length===0) {
+  container.innerHTML="Belum ada produk yang dipilih.";
+ } else {
 
-  el.innerHTML='<p class="note">Your shopping bag is still empty.</p>';
-
- }else{
-
-  el.innerHTML=cart.map((x,i)=>`
-
-   <div class="cart-row">
-
-    <div>${x.name}<br>
-
-    <span class="note">${x.color} × ${x.qty}</span></div>
-
-    <div>${rupiah(x.price*x.qty)}
-
-    <br><button onclick="removeItem(${i})">Remove</button></div>
-
+  container.innerHTML=cart.map((item,index)=>`
+   <div class="cart-item">
+    <b>${item.name}</b><br>
+    Warna: ${item.color}<br>
+    ${rupiah(item.price)}<br>
+    Jumlah:
+    <button type="button" onclick="changeQty(${index},-1)">−</button>
+    ${item.qty}
+    <button type="button" onclick="changeQty(${index},1)">+</button>
+    <br>
+    Subtotal: ${rupiah(item.price*item.qty)}
+    <button type="button" onclick="removeItem(${index})">
+      Hapus
+    </button>
    </div>
-
   `).join("");
 
  }
 
- document.getElementById("total").textContent=rupiah(getTotal());
+ document.getElementById("total").innerText =
+ rupiah(getTotal());
 
 }
 
-function removeItem(i){
+function changeQty(index,amount) {
 
- cart.splice(i,1);
+ cart[index].qty+=amount;
+
+ if(cart[index].qty<=0) {
+  cart.splice(index,1);
+ }
 
  renderCart();
 
 }
 
-function getTotal(){
-
- return cart.reduce((sum,x)=>sum+x.price*x.qty,0);
-
+function removeItem(index) {
+ cart.splice(index,1);
+ renderCart();
 }
 
-function goCheckout(){
+function getTotal() {
+ return cart.reduce(
+  (sum,item)=>sum+item.price*item.qty,0
+ );
+}
 
- if(!cart.length){
 
-  alert("Please add a product first.");
+// =====================================
+// INFORMASI PEMBAYARAN
+// =====================================
 
-  return;
+function showPayment() {
+
+ const method=document.getElementById("payment").value;
+ const info=document.getElementById("paymentInfo");
+
+ if(method==="QRIS") {
+
+  info.innerHTML=`
+   <b>Pembayaran QRIS</b><br>
+   Silakan scan QRIS berikut untuk melakukan pembayaran.
+   <img src="${QRIS_IMAGE}"
+   onerror="this.style.display='none'"
+   alt="QRIS NOUREA">
+   <small>Pastikan nominal pembayaran sesuai total pesanan.</small>
+  `;
+
+ } else if(method==="Bank Jago") {
+
+  info.innerHTML=`
+   <b>Transfer Bank Jago</b><br>
+   Nomor rekening: ${BANK_JAGO}<br>
+   Atas nama: NOUREA
+  `;
+
+ } else if(method==="Instapay") {
+
+  info.innerHTML=`
+   <b>Pembayaran Instapay</b><br>
+   Instapay: ${INSTAPAY}
+  `;
+
+ } else {
+
+  info.innerHTML="Informasi pembayaran akan muncul di sini.";
 
  }
 
- document.getElementById("summary").innerHTML=
-
-  cart.map(x=>`${x.name} - ${x.color} (${x.qty} pcs) = ${rupiah(x.price*x.qty)}`).join("<br>")+
-
-  `<br><br><b>Total: ${rupiah(getTotal())}</b>`;
-
- document.getElementById("checkout").scrollIntoView({behavior:"smooth"});
-
 }
 
-function sendOrder(){
 
- const name=document.getElementById("customer").value.trim();
+// =====================================
+// CHECKOUT VIA WHATSAPP
+// =====================================
 
- const phone=document.getElementById("phone").value.trim();
+document.getElementById("orderForm").addEventListener(
+ "submit",
+ function(e) {
 
- const location=document.getElementById("location").value;
+  e.preventDefault();
 
- const notes=document.getElementById("notes").value.trim();
+  if(cart.length===0) {
+   alert("Keranjang belanja masih kosong.");
+   return;
+  }
 
- if(!cart.length){alert("Your bag is empty.");return;}
+  const name=document.getElementById("customerName").value;
+  const wa=document.getElementById("wa").value;
+  const egypt=document.getElementById("egyptPhone").value;
+  const notes=document.getElementById("notes").value;
+  const pickup=document.getElementById("pickup").value;
+  const payment=document.getElementById("payment").value;
 
- if(!name||!phone||!location){
+  let message=
+  "ASSALAMUALAIKUM, SAYA INGIN MEMESAN DI NOUREA ♡\n\n";
 
-  alert("Please complete your name, WhatsApp number, and location.");
+  message+="DATA PEMESAN:\n";
+  message+="Nama: "+name+"\n";
+  message+="WhatsApp: "+wa+"\n";
+  message+="Nomor Mesir: "+egypt+"\n\n";
 
-  return;
+  message+="DETAIL PESANAN:\n";
+
+  cart.forEach((item,index)=>{
+
+   message+=(index+1)+". "+item.name+"\n";
+   message+="Warna: "+item.color+"\n";
+   message+="Jumlah: "+item.qty+"\n";
+   message+="Harga: "+rupiah(item.price*item.qty)+"\n\n";
+
+  });
+
+  message+="TOTAL PEMBAYARAN: "+rupiah(getTotal())+"\n";
+  message+="Pengambilan: "+pickup+"\n";
+  message+="Pembayaran: "+payment+"\n";
+  message+="Catatan: "+notes+"\n\n";
+
+  message+="Terima kasih! Mohon konfirmasi pesanan saya. ♡";
+
+  const url=
+  "https://wa.me/"+WHATSAPP_NUMBER+
+  "?text="+encodeURIComponent(message);
+
+  window.open(url,"_blank");
 
  }
+);
 
- if(WA_NUMBER==="GANTI_NOMOR_WA"){
 
-  alert("WhatsApp store number has not been set yet.");
-
-  return;
-
- }
-
- let message=
-
- `Assalamu'alaikum, Nourea! Saya ingin memesan:%0A%0A`+
-
- `Nama: ${name}%0A`+
-
- `WhatsApp: ${phone}%0A%0A`+
-
- `ORDER DETAILS:%0A`;
-
- cart.forEach(x=>{
-
-  message+=`${x.name} | ${x.color} | ${x.qty} pcs | ${rupiah(x.price*x.qty)}%0A`;
-
- });
-
- message+=`%0ATotal: ${rupiah(getTotal())}`+
-
- `%0ALokasi: ${location}`+
-
- `%0ACatatan: ${notes||"-"}`+
-
- `%0A%0ASaya akan mengirim bukti pembayaran QRIS melalui WhatsApp.`;
-
- window.open("https://wa.me/"+WA_NUMBER+"?text="+encodeURIComponent(
-
-  `Assalamu'alaikum, Nourea! Saya ingin memesan:\n\nNama: ${name}\nWhatsApp: ${phone}\n\nORDER DETAILS:\n`+
-
-  cart.map(x=>`${x.name} | ${x.color} | ${x.qty} pcs | ${rupiah(x.price*x.qty)}`).join("\n")+
-
-  `\n\nTotal: ${rupiah(getTotal())}\nLokasi: ${location}\nCatatan: ${notes||"-"}\n\nSaya akan mengirim bukti pembayaran QRIS melalui WhatsApp.`
-
- ),"_blank");
-
-}
-
+// Tampilkan produk pertama kali.
 renderProducts();
-
 renderCart();
 
 </script>
 
 </body>
-
 </html>
